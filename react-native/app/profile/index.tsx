@@ -27,7 +27,13 @@ export default function ProfileScreen() {
     return (
         <View style={{ flex:1, padding:16 }}>
             <Text style={{ fontSize:22, marginBottom:12 }}>Profile</Text>
-            {me ? <Text>{JSON.stringify(me, null, 2)}</Text> : <Text>Memuat…</Text>}
+            {me ? <Text>
+                Id: {me._id}<br/>
+                Name: {me.name}<br/>
+                Email: {me.email}<br/>
+                Created At: {me.createdAt}<br/>
+                Updated At: {me.updatedAt}<br/>
+            </Text> : <Text>Welcome</Text>}
             <Button title="View Videos" onPress={clicked => {router.replace("/videos")}}/>
             <Button title="Logout" onPress={logout} />
         </View>
